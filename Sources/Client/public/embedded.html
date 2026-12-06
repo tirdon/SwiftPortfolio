@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-family-site="swift-portfolio">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="subpage.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+  <!-- Family kit: fills the sister-site cards and footer links from one registry on the main site. -->
+  <script type="module" src="https://thiradonius.web.app/family/family.js"></script>
 </head>
 <body>
 
@@ -110,12 +112,14 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
-        <div class="footer-links">
+        <div class="footer-links" data-family-render data-family-home data-family-exclude="current">
+          <template><a data-family-href="url" data-family-text="name" class="footer-link" target="_blank" rel="noopener"></a></template>
+          <a data-family-keep href="https://github.com/tirdon" class="footer-link" target="_blank" rel="noopener">GitHub</a>
           <a href="https://thiradonius.web.app/" class="footer-link" target="_blank" rel="noopener">Main website</a>
           <a href="https://tirdon.github.io/PhysicsProblems/" class="footer-link" target="_blank" rel="noopener">Problems</a>
           <a href="https://tirdon.github.io/PhysicsSimulations/" class="footer-link" target="_blank" rel="noopener">Simulations</a>
           <a href="https://tirdon.github.io/PhysicsTutorials/" class="footer-link" target="_blank" rel="noopener">Tutorials</a>
-          <a href="https://github.com/tirdon" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://tirdon.github.io/Physica/" class="footer-link" target="_blank" rel="noopener">Physica</a>
         </div>
         <p class="footer-copy">© 2026 — Built with <span class="heart">♥</span> and Swift</p>
       </div>

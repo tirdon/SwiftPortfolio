@@ -104,6 +104,13 @@ function initScrollReveal() {
   );
 
   revealElements.forEach((el) => observer.observe(el));
+
+  // The family kit replaces the sister-site cards after this runs; watch the new ones too.
+  document.addEventListener('familyrender', (event) => {
+    event.target
+      .querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
+      .forEach((el) => observer.observe(el));
+  });
 }
 
 // ===== Navbar Scroll Effect =====

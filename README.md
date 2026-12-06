@@ -73,12 +73,13 @@ mainSite/
 
 The static front-end in `Sources/Client/public/` is published to GitHub Pages by `.github/workflows/static.yml` on every push to `main`: <https://tirdon.github.io/SwiftPortfolio/>. Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-The **Sister sites** section of the page links to the other sites, each built from its own repository:
+The **Sister sites** section of the page links to the other sites, each built from its own repository. Its cards, and the footer links on every page, come from the family kit on the main site (`https://thiradonius.web.app/family/family.js`), which reads one registry of sites and frameworks: [MainWebsite `family/registry.js`](https://github.com/tirdon/MainWebsite/blob/main/family/registry.js). Edit the registry to add a site; the cards written into the page are fallbacks that show if the kit cannot be reached.
 
 - [thiradonius.web.app](https://thiradonius.web.app) ([source](https://github.com/tirdon/MainWebsite)): CV, research and featured demos
 - [Physics Problems](https://tirdon.github.io/PhysicsProblems/) ([source](https://github.com/tirdon/PhysicsProblems)): worked problems animated in Swift and WebAssembly
 - [Physics Simulations](https://tirdon.github.io/PhysicsSimulations/) ([source](https://github.com/tirdon/PhysicsSimulations)): interactive simulation lab
 - [Physics Tutorials](https://tirdon.github.io/PhysicsTutorials/) ([source](https://github.com/tirdon/PhysicsTutorials)): notes on the methods, with live figures
+- [Physica](https://tirdon.github.io/Physica/) ([source](https://github.com/tirdon/Physica)): the Swift framework for scripted maths animation
 
 ## 📜 License
 

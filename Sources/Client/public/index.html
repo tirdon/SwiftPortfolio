@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-family-site="swift-portfolio">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
   <meta name="description" content="Portfolio showcasing Swift projects: embedded systems, physics simulations, animation frameworks, and full-stack web apps.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+  <!-- Family kit: fills the sister-site cards and footer links from one registry on the main site. -->
+  <script type="module" src="https://thiradonius.web.app/family/family.js"></script>
 </head>
 <body>
 
@@ -247,10 +249,21 @@
       <span class="section-label reveal">Elsewhere</span>
       <h2 class="section-title reveal">Sister sites.</h2>
       <p class="section-subtitle reveal">
-        This portfolio is one of five sites, each built from its own repository on <a href="https://github.com/tirdon" class="inline-link" target="_blank" rel="noopener">GitHub</a>. The physics ones share a look and link to each other.
+        This portfolio is one of a family of sites, each built from its own repository on <a href="https://github.com/tirdon" class="inline-link" target="_blank" rel="noopener">GitHub</a>, alongside the frameworks behind them. The physics ones share a look and link to each other.
       </p>
 
-      <div class="sites-grid stagger-children">
+      <div class="sites-grid stagger-children" data-family-render data-family-home data-family-exclude="current">
+        <template>
+          <article class="site-card reveal">
+            <div class="site-icon" data-family-text="icon"></div>
+            <h3 data-family-text="name"></h3>
+            <p data-family-text="summary"></p>
+            <div class="project-links">
+              <a data-family-href="url" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+              <a data-family-href="repo" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+            </div>
+          </article>
+        </template>
         <article class="site-card reveal">
           <div class="site-icon">🏛️</div>
           <h3>Main Website</h3>
@@ -285,6 +298,15 @@
           <div class="project-links">
             <a href="https://tirdon.github.io/PhysicsTutorials/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
             <a href="https://github.com/tirdon/PhysicsTutorials" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </article>
+        <article class="site-card reveal">
+          <div class="site-icon">🎬</div>
+          <h3>Physica</h3>
+          <p>A Swift framework for scripted maths animation in the spirit of Manim: an entity–component system, a scrubbable timeline and scroll-driven stories, drawn with WebGPU.</p>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/Physica/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+            <a href="https://github.com/tirdon/Physica" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
           </div>
         </article>
       </div>
