@@ -19,6 +19,12 @@
   animation: orbFloat 8s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .subpage-hero-glow {
+    animation: none;
+  }
+}
+
 .glow-emerald { background: var(--accent-emerald); }
 .glow-cyan { background: var(--accent-cyan); }
 .glow-orange { background: var(--accent-orange); }
@@ -136,7 +142,7 @@
   border-radius: var(--radius-lg);
   padding: 28px;
   backdrop-filter: blur(10px);
-  transition: all var(--transition-smooth);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .sidebar-card:hover {
@@ -210,7 +216,9 @@
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-md);
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth),
+              border-color var(--transition-smooth),
+              box-shadow var(--transition-smooth);
 }
 
 .platform-item:hover {

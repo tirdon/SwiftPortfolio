@@ -49,6 +49,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Links to a section stop below the fixed navigation bar. */
+  scroll-padding-top: 80px;
   font-size: 16px;
   /* Keep the text size set here when a phone turns sideways. */
   -webkit-text-size-adjust: 100%;
@@ -125,61 +127,31 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===== Scroll Animations ===== */
-.reveal {
+/* Hidden until script.js sees them on screen, then they rise into place. An
+   animation rather than a transition, so it neither replaces nor delays the
+   hover transitions of the cards and tags that carry it. */
+.reveal:not(.visible) {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+  animation: reveal-rise 0.8s cubic-bezier(0.4, 0, 0.2, 1) var(--reveal-delay, 0s) backwards;
 }
 
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes reveal-rise {
+  from { opacity: 0; translate: 0 40px; }
 }
 
-.reveal-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal-scale.visible {
-  opacity: 1;
-  transform: scale(1);
+@keyframes reveal-fade {
+  from { opacity: 0; }
 }
 
 /* Stagger children */
-.stagger-children .reveal:nth-child(1) { transition-delay: 0s; }
-.stagger-children .reveal:nth-child(2) { transition-delay: 0.12s; }
-.stagger-children .reveal:nth-child(3) { transition-delay: 0.24s; }
-.stagger-children .reveal:nth-child(4) { transition-delay: 0.36s; }
-.stagger-children .reveal:nth-child(5) { transition-delay: 0.48s; }
-.stagger-children .reveal:nth-child(6) { transition-delay: 0.6s; }
+.stagger-children .reveal:nth-child(2) { --reveal-delay: 0.12s; }
+.stagger-children .reveal:nth-child(3) { --reveal-delay: 0.24s; }
+.stagger-children .reveal:nth-child(4) { --reveal-delay: 0.36s; }
+.stagger-children .reveal:nth-child(5) { --reveal-delay: 0.48s; }
+.stagger-children .reveal:nth-child(n + 6) { --reveal-delay: 0.6s; }
 
 /* ===== Navigation ===== */
 .navbar {
@@ -189,15 +161,18 @@ img { max-width: 100%; display: block; }
   right: 0;
   z-index: 1000;
   padding: 16px 0;
-  transition: all var(--transition-smooth);
   background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition-smooth),
+              border-color var(--transition-smooth),
+              padding var(--transition-smooth);
 }
 
 .navbar.scrolled {
   background: rgba(10, 14, 26, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--bg-glass-border);
+  border-color: var(--bg-glass-border);
   padding: 10px 0;
 }
 
@@ -248,19 +223,23 @@ img { max-width: 100%; display: block; }
   position: absolute;
   bottom: -4px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 2px;
   background: var(--accent-orange);
   border-radius: 1px;
-  transition: width var(--transition-smooth);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-smooth);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
   color: var(--text-primary);
 }
 
-.nav-links a:hover::after {
-  width: 100%;
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .nav-hamburger {
@@ -285,7 +264,7 @@ img { max-width: 100%; display: block; }
   height: 2px;
   background: var(--text-primary);
   border-radius: 2px;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
 .nav-hamburger.active span:nth-child(1) {
@@ -432,7 +411,10 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth),
+              box-shadow var(--transition-smooth),
+              background-color var(--transition-smooth),
+              border-color var(--transition-smooth);
   border: none;
   text-decoration: none;
 }
@@ -529,7 +511,9 @@ img { max-width: 100%; display: block; }
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   color: var(--text-secondary);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast),
+              background-color var(--transition-fast);
 }
 
 .skill-tag:hover {
@@ -550,7 +534,9 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(10px);
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth),
+              border-color var(--transition-smooth),
+              box-shadow var(--transition-smooth);
   display: block;
   text-decoration: none;
   color: inherit;
@@ -595,7 +581,10 @@ img { max-width: 100%; display: block; }
   border-radius: var(--radius-lg);
   padding: 36px;
   overflow: hidden;
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth),
+              border-color var(--transition-smooth),
+              box-shadow var(--transition-smooth),
+              background-color var(--transition-smooth);
   backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
@@ -683,7 +672,7 @@ img { max-width: 100%; display: block; }
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   color: var(--text-muted);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .project-card:hover .tech-tag {
@@ -698,7 +687,7 @@ img { max-width: 100%; display: block; }
   color: var(--accent-orange);
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .project-link .arrow {
@@ -778,7 +767,7 @@ img { max-width: 100%; display: block; }
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: min(280px, 100%);
     height: 100vh;
     height: 100dvh;
@@ -787,14 +776,21 @@ img { max-width: 100%; display: block; }
     flex-direction: column;
     justify-content: center;
     gap: 28px;
-    /* Hidden once it has slid off screen, so its links leave the tab order. */
+    /* Slides by transform, which moves no layout. The shadow dims the page
+       beside the open menu (a tap there closes it: script.js). Hidden once it
+       has slid off screen, so its links leave the tab order. */
+    transform: translateX(100%);
+    box-shadow: 0 0 0 100vmax transparent;
     visibility: hidden;
-    transition: right var(--transition-smooth), visibility 0s linear 0.4s;
+    transition: transform var(--transition-smooth),
+                box-shadow var(--transition-smooth),
+                visibility 0s linear 0.4s;
     border-left: 1px solid var(--bg-glass-border);
   }
 
   .nav-links.open {
-    right: 0;
+    transform: none;
+    box-shadow: 0 0 0 100vmax rgba(5, 8, 16, 0.55);
     visibility: visible;
     transition-delay: 0s;
   }
@@ -889,7 +885,9 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(10px);
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth),
+              border-color var(--transition-smooth),
+              background-color var(--transition-smooth);
 }
 
 .site-card:hover {
@@ -1041,3 +1039,27 @@ img { max-width: 100%; display: block; }
   .hero-stats { grid-row: 7; }
 }
 
+/* ===== Reduced motion ===== */
+/* Nothing drifts, pulses, rises or slides: sections fade in where they stand,
+   the menu appears in place and links jump to their section. script.js also
+   holds the particles still and skips the parallax and the count-up, and
+   subpage.css stills the subpages' glow. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal.visible {
+    animation-name: reveal-fade;
+  }
+
+  .hero-gradient-orb,
+  .hero-tag .dot {
+    animation: none;
+  }
+
+  .nav-links,
+  .nav-hamburger span {
+    transition: none;
+  }
+}

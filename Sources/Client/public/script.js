@@ -1,3 +1,7 @@
+// Visitors who ask for less motion get still particles, no parallax and the
+// final numbers straight away (styles.css stops the CSS animations).
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // ===== Particle Canvas =====
 class ParticleSystem {
   constructor(canvas) {
@@ -9,14 +13,31 @@ class ParticleSystem {
     this.height = 0;
     this.pageLeft = 0;
     this.pageTop = 0;
+    this.frame = 0;
+    this.onScreen = true;
     this.resize();
     this.init();
-    this.animate();
+    this.step = () => {
+      this.frame = 0;
+      this.update();
+      this.draw();
+      this.play();
+    };
+    this.play();
 
     // Follow the canvas's own box, not the window: the hero can be taller than
     // the screen (short windows, phones on their side) and changes size when a
     // window is resized, a phone rotates or a foldable opens.
-    new ResizeObserver(() => this.resize()).observe(this.canvas);
+    new ResizeObserver(() => {
+      this.resize();
+      if (!this.frame) this.draw();
+    }).observe(this.canvas);
+    // Draw only while the hero is on screen and motion is welcome.
+    new IntersectionObserver(([entry]) => {
+      this.onScreen = entry.isIntersecting;
+      this.play();
+    }).observe(this.canvas);
+    reducedMotion.addEventListener('change', () => this.play());
     // Page coordinates against the offset measured in resize(), so a mouse
     // move reads no layout.
     window.addEventListener('mousemove', (e) => {
@@ -66,16 +87,42 @@ class ParticleSystem {
     }
   }
 
-  animate() {
-    this.ctx.clearRect(0, 0, this.width, this.height);
+  // Run the next frame, or stop (leaving the last frame on screen).
+  play() {
+    const run = this.onScreen && !reducedMotion.matches;
+    if (run && !this.frame) this.frame = requestAnimationFrame(this.step);
+    else if (!run && this.frame) {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+    if (!run) this.draw();
+  }
 
-    this.particles.forEach((p, i) => {
+  update() {
+    for (const p of this.particles) {
       p.x += p.vx;
       p.y += p.vy;
 
       if (p.x < 0 || p.x > this.width) p.vx *= -1;
       if (p.y < 0 || p.y > this.height) p.vy *= -1;
 
+      // Mouse interaction — slight attraction
+      if (this.mouse.x !== null) {
+        const dx = this.mouse.x - p.x;
+        const dy = this.mouse.y - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200) {
+          p.vx += dx * 0.00005;
+          p.vy += dy * 0.00005;
+        }
+      }
+    }
+  }
+
+  draw() {
+    this.ctx.clearRect(0, 0, this.width, this.height);
+
+    this.particles.forEach((p, i) => {
       // Draw particle
       this.ctx.beginPath();
       this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -98,26 +145,13 @@ class ParticleSystem {
           this.ctx.stroke();
         }
       }
-
-      // Mouse interaction — slight attraction
-      if (this.mouse.x !== null) {
-        const dx = this.mouse.x - p.x;
-        const dy = this.mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 200) {
-          p.vx += dx * 0.00005;
-          p.vy += dy * 0.00005;
-        }
-      }
     });
-
-    requestAnimationFrame(() => this.animate());
   }
 }
 
 // ===== Scroll Reveal =====
 function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const revealElements = document.querySelectorAll('.reveal');
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -137,26 +171,18 @@ function initScrollReveal() {
 
   // The family kit replaces the sister-site cards after this runs; watch the new ones too.
   document.addEventListener('familyrender', (event) => {
-    event.target
-      .querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
-      .forEach((el) => observer.observe(el));
+    event.target.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   });
 }
 
 // ===== Navbar Scroll Effect =====
 function initNavbar() {
   const navbar = document.getElementById('navbar');
-  let lastScroll = 0;
-
-  window.addEventListener('scroll', () => {
-    const current = window.scrollY;
-    if (current > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-    lastScroll = current;
-  });
+  if (!navbar) return;
+  // Also on load: a reload or a link to a section can open the page part way down.
+  const update = () => navbar.classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 // ===== Mobile Menu =====
@@ -186,35 +212,42 @@ function initMobileMenu() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false, true);
   });
-}
 
-// ===== Smooth Scroll =====
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
+  // A tap on the dimmed page beside the menu closes it.
+  document.addEventListener('click', (event) => {
+    if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+      setOpen(false);
+    }
   });
+
+  // The menu is a phone layout: close it when the window grows past it (a
+  // phone turned sideways, a foldable opened), so it is not open on return.
+  window.matchMedia('(max-width: 900px)').addEventListener('change', () => setOpen(false));
 }
 
-// ===== Parallax Scroll for Hero Stats =====
+// ===== Parallax for the Hero Orbs =====
+// The orbs drift with a CSS animation on `transform`; the parallax moves them
+// with `translate`, which adds to it instead of being overridden by it.
 function initParallax() {
   const hero = document.querySelector('.hero');
   if (!hero) return;
+  const orbs = hero.querySelectorAll('.hero-gradient-orb');
+  let frame = 0;
 
-  window.addEventListener('scroll', () => {
-    const scroll = window.scrollY;
-    const orbs = hero.querySelectorAll('.hero-gradient-orb');
+  const update = () => {
+    frame = 0;
+    const scroll = reducedMotion.matches ? 0 : Math.min(window.scrollY, hero.offsetHeight);
     orbs.forEach((orb, i) => {
       const speed = 0.03 + i * 0.02;
-      orb.style.transform = `translateY(${scroll * speed}px)`;
+      orb.style.translate = scroll ? `0 ${(scroll * speed).toFixed(1)}px` : '';
     });
-  });
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  reducedMotion.addEventListener('change', schedule);
+  update();
 }
 
 // ===== Count Up Animation =====
@@ -228,17 +261,19 @@ function initCountUp() {
           const el = entry.target;
           const target = parseInt(el.getAttribute('data-count'), 10);
           const suffix = el.getAttribute('data-suffix') || '';
-          let current = 0;
-          const step = Math.max(1, Math.floor(target / 40));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              current = target;
-              clearInterval(timer);
-            }
-            el.textContent = current + suffix;
-          }, 30);
           observer.unobserve(el);
+          if (reducedMotion.matches) {
+            el.textContent = target + suffix;
+            return;
+          }
+          // Counts over the same 0.8 s as the stats' fade-in, easing out.
+          const start = performance.now();
+          const tick = (now) => {
+            const t = Math.min(1, (now - start) / 800);
+            el.textContent = Math.round(target * (1 - (1 - t) ** 3)) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
         }
       });
     },
@@ -259,7 +294,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initNavbar();
   initMobileMenu();
-  initSmoothScroll();
   initParallax();
   initCountUp();
 });
