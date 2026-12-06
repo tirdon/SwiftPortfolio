@@ -13,13 +13,14 @@
   <!-- ===== Navigation ===== -->
   <nav class="navbar" id="navbar">
     <div class="container">
-      <a href="#" class="nav-logo">
+      <a href="#hero" class="nav-logo">
         <span class="swift-icon">S</span>
         <span>Swift<span style="color: var(--accent-orange);">Dev</span></span>
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#sites">Sites</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-hamburger" id="nav-hamburger">
@@ -152,8 +153,8 @@
             <span class="tech-tag">Matter</span>
             <span class="tech-tag">IoT</span>
           </div>
-          <a href="#" class="project-link">
-            View Project <span class="arrow">→</span>
+          <a href="embedded.html" class="project-link">
+            Read the deep dive <span class="arrow">→</span>
           </a>
         </article>
 
@@ -173,9 +174,14 @@
             <span class="tech-tag">Collision Detection</span>
             <span class="tech-tag">Real-time</span>
           </div>
-          <a href="#" class="project-link">
-            View Project <span class="arrow">→</span>
-          </a>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/PhysicsSimulations/" class="project-link" target="_blank" rel="noopener">
+              Try the simulation lab <span class="arrow">↗</span>
+            </a>
+            <a href="creative.html" class="project-link project-link-quiet">
+              Creative coding <span class="arrow">→</span>
+            </a>
+          </div>
         </article>
 
         <!-- Project 3: Animation Framework -->
@@ -186,7 +192,7 @@
           </div>
           <h3 class="project-title">Animation Framework</h3>
           <p class="project-desc">
-            A Manim-inspired ECS animation engine with an interactive timeline, scrubbing controls, and pause-only interaction mode. Supports complex scene composition, mobject hierarchies, and rich visual transitions.
+            A Manim-inspired ECS animation engine with an interactive timeline, scrubbing controls, and pause-only interaction mode. Supports complex scene composition, mobject hierarchies, and rich visual transitions. It powers <a href="https://tirdon.github.io/PhysicsProblems/" class="inline-link">Physics Problems</a>, compiled to WebAssembly and drawn with WebGPU.
           </p>
           <div class="project-tech">
             <span class="tech-tag">Swift</span>
@@ -194,9 +200,14 @@
             <span class="tech-tag">Canvas</span>
             <span class="tech-tag">Animation</span>
           </div>
-          <a href="#" class="project-link">
-            View Project <span class="arrow">→</span>
-          </a>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/PhysicsProblems/" class="project-link" target="_blank" rel="noopener">
+              Live demo <span class="arrow">↗</span>
+            </a>
+            <a href="https://github.com/tirdon/PhysicsProblems" class="project-link project-link-quiet" target="_blank" rel="noopener">
+              Source <span class="arrow">↗</span>
+            </a>
+          </div>
         </article>
 
         <!-- Project 4: Portfolio Server -->
@@ -215,11 +226,67 @@
             <span class="tech-tag">Full-Stack</span>
             <span class="tech-tag">Server-Side</span>
           </div>
-          <a href="#" class="project-link">
-            View Project <span class="arrow">→</span>
-          </a>
+          <div class="project-links">
+            <a href="https://github.com/tirdon/SwiftPortfolio" class="project-link" target="_blank" rel="noopener">
+              Source on GitHub <span class="arrow">↗</span>
+            </a>
+            <a href="fullstack.html" class="project-link project-link-quiet">
+              Full-stack Swift <span class="arrow">→</span>
+            </a>
+          </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sister Sites ===== -->
+  <!-- Each site is its own GitHub repository published with GitHub Pages (or Firebase for the main site). -->
+  <section class="section" id="sites">
+    <div class="container">
+      <span class="section-label reveal">Elsewhere</span>
+      <h2 class="section-title reveal">Sister sites.</h2>
+      <p class="section-subtitle reveal">
+        This portfolio is one of five sites, each built from its own repository on <a href="https://github.com/tirdon" class="inline-link" target="_blank" rel="noopener">GitHub</a>. The physics ones share a look and link to each other.
+      </p>
+
+      <div class="sites-grid stagger-children">
+        <article class="site-card reveal">
+          <div class="site-icon">🏛️</div>
+          <h3>Main Website</h3>
+          <p>CV, research, education and projects, with live physics simulations in the background.</p>
+          <div class="project-links">
+            <a href="https://thiradonius.web.app/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+            <a href="https://github.com/tirdon/MainWebsite" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </article>
+        <article class="site-card reveal">
+          <div class="site-icon">📐</div>
+          <h3>Physics Problems</h3>
+          <p>Worked problems with step-by-step solutions, animated by a Swift ECS engine running as WebAssembly.</p>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/PhysicsProblems/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+            <a href="https://github.com/tirdon/PhysicsProblems" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </article>
+        <article class="site-card reveal">
+          <div class="site-icon">🌀</div>
+          <h3>Physics Simulations</h3>
+          <p>Eight interactive simulations: pendulums, orbits, coupled oscillators, waves, a gas, the Ising model and the Lorenz system.</p>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/PhysicsSimulations/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+            <a href="https://github.com/tirdon/PhysicsSimulations" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </article>
+        <article class="site-card reveal">
+          <div class="site-icon">📖</div>
+          <h3>Physics Tutorials</h3>
+          <p>Notes with live figures on numerical integration, the pendulum, orbits, waves, Monte Carlo and chaos.</p>
+          <div class="project-links">
+            <a href="https://tirdon.github.io/PhysicsTutorials/" class="project-link" target="_blank" rel="noopener">Visit <span class="arrow">↗</span></a>
+            <a href="https://github.com/tirdon/PhysicsTutorials" class="project-link project-link-quiet" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -227,15 +294,19 @@
   <!-- ===== Footer / Contact ===== -->
   <footer class="footer" id="contact">
     <div class="container">
-      <div class="footer-content reveal">
+      <div class="footer-content">
         <div class="footer-links">
-          <a href="https://github.com" class="footer-link" target="_blank" rel="noopener">
+          <a href="https://github.com/tirdon" class="footer-link" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.1.82-.26.82-.58v-2.16c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 00-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 011.84 1.24 2.56 2.56 0 003.5 1 2.56 2.56 0 01.76-1.61c-2.67-.3-5.47-1.33-5.47-5.93A4.64 4.64 0 015.6 8.22a4.32 4.32 0 01.12-3.17s1-.32 3.3 1.23a11.37 11.37 0 016 0c2.28-1.55 3.28-1.23 3.28-1.23a4.32 4.32 0 01.12 3.17 4.64 4.64 0 011.24 3.22c0 4.61-2.8 5.63-5.48 5.92a2.87 2.87 0 01.82 2.23v3.29c0 .32.22.7.82.58A12 12 0 0012 .3"/></svg>
             GitHub
           </a>
-          <a href="mailto:hello@example.com" class="footer-link">
+          <a href="mailto:thiradon.mue@alumni.mahidol.ac.th" class="footer-link">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
             Email
+          </a>
+          <a href="https://thiradonius.web.app/" class="footer-link" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            Website
           </a>
         </div>
         <p class="footer-copy">
