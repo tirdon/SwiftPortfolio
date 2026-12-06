@@ -5,29 +5,56 @@ class ParticleSystem {
     this.ctx = canvas.getContext('2d');
     this.particles = [];
     this.mouse = { x: null, y: null };
+    this.width = 0;
+    this.height = 0;
     this.resize();
     this.init();
     this.animate();
 
-    window.addEventListener('resize', () => this.resize());
+    // Follow the canvas's own box, not the window: the hero can be taller than
+    // the screen (short windows, phones on their side) and changes size when a
+    // window is resized, a phone rotates or a foldable opens.
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => this.resize()).observe(this.canvas);
+    } else {
+      window.addEventListener('resize', () => this.resize());
+    }
     window.addEventListener('mousemove', (e) => {
-      this.mouse.x = e.clientX;
-      this.mouse.y = e.clientY;
+      const rect = this.canvas.getBoundingClientRect();
+      this.mouse.x = e.clientX - rect.left;
+      this.mouse.y = e.clientY - rect.top;
     });
   }
 
   resize() {
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
+    const rect = this.canvas.getBoundingClientRect();
+    const width = Math.max(1, Math.round(rect.width));
+    const height = Math.max(1, Math.round(rect.height));
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (width === this.width && height === this.height && this.canvas.width === pixelWidth && this.canvas.height === pixelHeight) return;
+
+    // Stretch the particles' positions with the box so they stay spread out.
+    if (this.width && this.height) {
+      const sx = width / this.width;
+      const sy = height / this.height;
+      for (const p of this.particles) { p.x *= sx; p.y *= sy; }
+    }
+    this.width = width;
+    this.height = height;
+    this.canvas.width = pixelWidth;
+    this.canvas.height = pixelHeight;
+    this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
   init() {
-    const count = Math.min(80, Math.floor(window.innerWidth / 16));
+    const count = Math.min(80, Math.floor(this.width / 16));
     this.particles = [];
     for (let i = 0; i < count; i++) {
       this.particles.push({
-        x: Math.random() * this.canvas.width,
-        y: Math.random() * this.canvas.height,
+        x: Math.random() * this.width,
+        y: Math.random() * this.height,
         vx: (Math.random() - 0.5) * 0.4,
         vy: (Math.random() - 0.5) * 0.4,
         radius: Math.random() * 2 + 0.5,
@@ -37,14 +64,14 @@ class ParticleSystem {
   }
 
   animate() {
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.clearRect(0, 0, this.width, this.height);
 
     this.particles.forEach((p, i) => {
       p.x += p.vx;
       p.y += p.vy;
 
-      if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
+      if (p.x < 0 || p.x > this.width) p.vx *= -1;
+      if (p.y < 0 || p.y > this.height) p.vy *= -1;
 
       // Draw particle
       this.ctx.beginPath();

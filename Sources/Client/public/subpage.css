@@ -253,3 +253,48 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Every screen: flip phones, short windows, foldables ===== */
+@media (max-width: 300px) {
+  .subpage-hero { padding: 96px 0 48px; }
+  .subpage-icon { font-size: 2.6rem; }
+  .subpage-title { font-size: 2rem; letter-spacing: -0.5px; }
+  .subpage-subtitle { font-size: 1rem; }
+  .sidebar-card { padding: 18px; }
+}
+
+@media (max-height: 500px) {
+  .subpage-hero { padding: 84px 0 40px; }
+  .back-link { margin-bottom: 20px; }
+  .subpage-icon { font-size: 2.4rem; margin-bottom: 12px; }
+}
+
+/* A sticky sidebar taller than the screen would hide its own end. */
+@media (max-height: 700px) {
+  .content-sidebar { position: static; }
+}
+
+/* Book posture: the article on the left screen, the sidebar on the right. */
+@media (horizontal-viewport-segments: 2) {
+  .subpage-hero .container > * { max-width: var(--fold-col-1); }
+  .content-grid {
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+  }
+  .content-sidebar { position: sticky; top: 80px; }
+}
+
+/* Tabletop posture: the title fills the upper screen, the article starts
+   below the hinge. */
+@media (vertical-viewport-segments: 2) {
+  .subpage-hero {
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: var(--fold-lower);
+    padding: 80px 0 calc(var(--fold-lower) - var(--fold-top) + 24px);
+  }
+  .subpage-hero > .container { width: 100%; }
+  .subpage-content { padding-top: 32px; }
+}
+

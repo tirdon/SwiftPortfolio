@@ -290,6 +290,8 @@ img { max-width: 100%; display: block; }
 /* ===== Hero Section ===== */
 .hero {
   min-height: 100vh;
+  min-height: 100dvh;
+  padding: 88px 0 48px;
   display: flex;
   align-items: center;
   position: relative;
@@ -489,7 +491,7 @@ img { max-width: 100%; display: block; }
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 64px;
   align-items: center;
 }
@@ -766,8 +768,9 @@ img { max-width: 100%; display: block; }
     position: fixed;
     top: 0;
     right: -100%;
-    width: 280px;
+    width: min(280px, 100%);
     height: 100vh;
+    height: 100dvh;
     background: rgba(10, 14, 26, 0.95);
     backdrop-filter: blur(20px);
     flex-direction: column;
@@ -786,7 +789,7 @@ img { max-width: 100%; display: block; }
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -920,3 +923,111 @@ img { max-width: 100%; display: block; }
     gap: 20px;
   }
 }
+
+/* ===== Every screen: flip phones, short windows, foldables ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (max-width: 420px) {
+  .about-visual { grid-template-columns: 1fr; }
+  .about-card { padding: 20px; }
+  .project-card { padding: 24px; }
+}
+
+/* Flip phones and cover screens (about 240-300 px wide). */
+@media (max-width: 300px) {
+  .container { padding: 0 14px; }
+  .nav-logo { font-size: 1.1rem; }
+  .hero { padding-top: 76px; }
+  .hero-tag { padding: 6px 12px; font-size: 0.72rem; margin-bottom: 18px; }
+  .hero-title { font-size: 2.4rem; letter-spacing: -0.5px; }
+  .hero-subtitle { font-size: 1rem; margin-bottom: 28px; }
+  .hero-stats { margin-top: 40px; }
+  .btn { padding: 12px 18px; }
+  .section { padding: 52px 0; }
+  .section-title { font-size: 1.7rem; }
+  .site-card, .about-card, .project-card { padding: 18px; }
+  .footer-links { gap: 14px; }
+}
+
+/* Short screens (phones on their side, short windows, cover screens). */
+@media (max-height: 500px) {
+  .navbar, .navbar.scrolled { padding: 8px 0; }
+  .hero { padding: 64px 0 32px; }
+  .hero-tag { margin-bottom: 14px; }
+  .hero-title { font-size: clamp(2.2rem, 13vh, 4rem); }
+  .hero-subtitle { margin-bottom: 24px; }
+  .hero-stats { margin-top: 28px; padding-top: 20px; }
+  .section { padding: 56px 0; }
+}
+
+/* The slide-in menu on a short screen: start at the top and scroll if needed. */
+@media (max-height: 500px) and (max-width: 900px) {
+  .nav-links { justify-content: flex-start; padding-block: 64px 24px; overflow-y: auto; gap: 18px; }
+}
+
+/* The closed menu is off screen; keep its links out of the tab order too. */
+@media (max-width: 900px) {
+  .nav-links { visibility: hidden; transition: right var(--transition-smooth), visibility 0s linear 0.4s; }
+  .nav-links.open { visibility: visible; transition: right var(--transition-smooth), visibility 0s; }
+}
+
+/* Foldable, book posture (two screens side by side): every two-part layout
+   puts one part on each screen, and single text blocks stay on the left one;
+   nothing sits on the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --fold-pad: 24px;
+    --fold-hinge: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
+    --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
+    --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+  }
+  .container { max-width: none; padding: 0 var(--fold-pad); }
+  .section-label, .section-title, .section-subtitle { max-width: var(--fold-col-1); }
+  .hero-content {
+    display: grid;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+    align-items: start;
+  }
+  .hero-tag { grid-column: 1; grid-row: 1; justify-self: start; }
+  .hero-title { grid-column: 1; grid-row: 2 / span 3; font-size: clamp(2.6rem, 5.5vw, 4rem); }
+  .hero-subtitle { grid-column: 2; grid-row: 2; max-width: none; }
+  .hero-cta-group { grid-column: 2; grid-row: 3; }
+  .hero-stats { grid-column: 2; grid-row: 4; margin-top: 40px; }
+  .about-grid, .projects-grid, .sites-grid, .footer-content {
+    display: grid;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+  }
+  .about-grid { gap: 40px var(--fold-gutter); }
+  .footer-content { text-align: left; justify-items: start; }
+  .footer-copy { grid-column: 1; grid-row: 1; }
+  .footer-links { grid-column: 2; }
+}
+
+/* Foldable, tabletop posture (two screens stacked, the lower one flat): the
+   headline fills the upper screen and the rest starts below the hinge. */
+@media (vertical-viewport-segments: 2) {
+  :root {
+    --fold-top: env(viewport-segment-height 0 0);
+    --fold-lower: env(viewport-segment-top 0 1);
+  }
+  .hero { align-items: flex-start; padding: 0 0 48px; }
+  .hero-content {
+    display: grid;
+    /* An invisible item as tall as the upper screen spans the first three
+       rows, so the spacer row grows until the title ends at the hinge. */
+    grid-template-rows: 1fr auto auto calc(var(--fold-lower) - var(--fold-top)) auto auto auto;
+  }
+  .hero-content::before { content: ""; grid-column: 1; grid-row: 1 / 4; height: var(--fold-top); }
+  /* Overlapping the invisible item on purpose; left to auto-placement they
+     would move to a second column. */
+  .hero-content > * { grid-column: 1; }
+  .hero-tag { grid-row: 2; justify-self: start; }
+  .hero-title { grid-row: 3; margin-bottom: 24px; }
+  .hero-subtitle { grid-row: 5; margin-top: 24px; }
+  .hero-cta-group { grid-row: 6; }
+  .hero-stats { grid-row: 7; }
+}
+
