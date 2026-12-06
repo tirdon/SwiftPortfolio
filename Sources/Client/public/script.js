@@ -166,16 +166,25 @@ function initMobileMenu() {
 
   if (!hamburger || !navLinks) return;
 
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
-  });
+  // The links come before the button in the page, so opening the menu moves
+  // focus to the first link; Escape closes it and returns focus to the button.
+  const setOpen = (open, restoreFocus = false) => {
+    hamburger.classList.toggle('active', open);
+    navLinks.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) navLinks.querySelector('a')?.focus();
+    else if (restoreFocus) hamburger.focus();
+  };
+
+  hamburger.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
-    });
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) setOpen(false, true);
   });
 }
 
