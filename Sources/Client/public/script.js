@@ -7,6 +7,8 @@ class ParticleSystem {
     this.mouse = { x: null, y: null };
     this.width = 0;
     this.height = 0;
+    this.pageLeft = 0;
+    this.pageTop = 0;
     this.resize();
     this.init();
     this.animate();
@@ -14,23 +16,24 @@ class ParticleSystem {
     // Follow the canvas's own box, not the window: the hero can be taller than
     // the screen (short windows, phones on their side) and changes size when a
     // window is resized, a phone rotates or a foldable opens.
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(() => this.resize()).observe(this.canvas);
-    } else {
-      window.addEventListener('resize', () => this.resize());
-    }
+    new ResizeObserver(() => this.resize()).observe(this.canvas);
+    // Page coordinates against the offset measured in resize(), so a mouse
+    // move reads no layout.
     window.addEventListener('mousemove', (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      this.mouse.x = e.clientX - rect.left;
-      this.mouse.y = e.clientY - rect.top;
+      this.mouse.x = e.pageX - this.pageLeft;
+      this.mouse.y = e.pageY - this.pageTop;
     });
   }
 
   resize() {
     const rect = this.canvas.getBoundingClientRect();
+    this.pageLeft = rect.left + window.scrollX;
+    this.pageTop = rect.top + window.scrollY;
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    // A faint background: 1.5× is sharp enough and draws about half the
+    // pixels a 2× (or 3×) store would, every frame.
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     const pixelWidth = Math.round(width * ratio);
     const pixelHeight = Math.round(height * ratio);
     if (width === this.width && height === this.height && this.canvas.width === pixelWidth && this.canvas.height === pixelHeight) return;

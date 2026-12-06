@@ -50,6 +50,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  /* Keep the text size set here when a phone turns sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scrollbar-width: thin;
   scrollbar-color: var(--accent-orange) var(--bg-secondary);
 }
@@ -290,7 +293,7 @@ img { max-width: 100%; display: block; }
 /* ===== Hero Section ===== */
 .hero {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;   /* steady while phone toolbars slide */
   padding: 88px 0 48px;
   display: flex;
   align-items: center;
@@ -776,12 +779,16 @@ img { max-width: 100%; display: block; }
     flex-direction: column;
     justify-content: center;
     gap: 28px;
-    transition: right var(--transition-smooth);
+    /* Hidden once it has slid off screen, so its links leave the tab order. */
+    visibility: hidden;
+    transition: right var(--transition-smooth), visibility 0s linear 0.4s;
     border-left: 1px solid var(--bg-glass-border);
   }
 
   .nav-links.open {
     right: 0;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .nav-hamburger {
@@ -925,7 +932,6 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===== Every screen: flip phones, short windows, foldables ===== */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 @media (max-width: 420px) {
   .about-visual { grid-template-columns: 1fr; }
@@ -965,11 +971,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .nav-links { justify-content: flex-start; padding-block: 64px 24px; overflow-y: auto; gap: 18px; }
 }
 
-/* The closed menu is off screen; keep its links out of the tab order too. */
-@media (max-width: 900px) {
-  .nav-links { visibility: hidden; transition: right var(--transition-smooth), visibility 0s linear 0.4s; }
-  .nav-links.open { visibility: visible; transition: right var(--transition-smooth), visibility 0s; }
-}
 
 /* Foldable, book posture (two screens side by side): every two-part layout
    puts one part on each screen, and single text blocks stay on the left one;
@@ -981,12 +982,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
     --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
     --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+    --fold-cols: var(--fold-col-1) var(--fold-col-2);
   }
   .container { max-width: none; padding: 0 var(--fold-pad); }
   .section-label, .section-title, .section-subtitle { max-width: var(--fold-col-1); }
   .hero-content {
     display: grid;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
     align-items: start;
   }
@@ -997,10 +999,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .hero-stats { grid-column: 2; grid-row: 4; margin-top: 40px; }
   .about-grid, .projects-grid, .sites-grid, .footer-content {
     display: grid;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
   }
-  .about-grid { gap: 40px var(--fold-gutter); }
+  .about-grid { row-gap: 40px; }
   .footer-content { text-align: left; justify-items: start; }
   .footer-copy { grid-column: 1; grid-row: 1; }
   .footer-links { grid-column: 2; }

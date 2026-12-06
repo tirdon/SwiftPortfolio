@@ -20,8 +20,10 @@
       --gradient: linear-gradient(135deg, #f97316 0%, #ef4444 30%, #8b5cf6 70%, #06b6d4 100%);
     }
     * { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       min-height: 100vh;
+      min-height: 100svh;   /* steady while phone toolbars slide */
       display: grid;
       place-items: center;
       padding: 24px;
@@ -68,8 +70,6 @@
     ul a { color: var(--orange-light); text-decoration: none; }
     ul a:hover { color: var(--orange); text-decoration: underline; }
     a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 3px; }
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { min-height: 100dvh; }
     /* Flip phones and cover screens. */
     @media (max-width: 300px) {
       body { padding: 12px; }

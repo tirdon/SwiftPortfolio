@@ -278,7 +278,7 @@
 @media (horizontal-viewport-segments: 2) {
   .subpage-hero .container > * { max-width: var(--fold-col-1); }
   .content-grid {
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
   }
   .content-sidebar { position: sticky; top: 80px; }
@@ -290,7 +290,6 @@
   .subpage-hero {
     display: flex;
     align-items: flex-end;
-    box-sizing: border-box;
     min-height: var(--fold-lower);
     padding: 80px 0 calc(var(--fold-lower) - var(--fold-top) + 24px);
   }
